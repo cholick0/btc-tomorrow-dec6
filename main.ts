@@ -13,7 +13,7 @@ const MAX_CHARS = 280;
 
 const PRICE_LINE = "BTC close, 7 Dec 00:00 UTC: $44,860";
 const REASON =
-  "Bitcoin swept stops below Friday's liquidation-flush low earlier today and reclaimed the level within hours, and thin Sunday order books should let short covering lift the price back toward the weekend supply shelf into the close.";
+  "Today's stop-sweep below Friday's liquidation-flush low was reclaimed within hours, and thin Sunday books let short covering lift price back toward the weekend supply shelf.";
 
 const ENTRY = `${PRICE_LINE}\n${REASON}`;
 
@@ -25,6 +25,17 @@ function checkEntry(text: string): void {
   }
   if (text.trim().length === 0) {
     throw new Error("Entry must not be only white space");
+  }
+  // The call must carry exactly one price: a second dollar figure would
+  // read as several prices and lose to any single-number call.
+  const prices = text.match(/\$\d[\d,]*/g) ?? [];
+  if (prices.length !== 1) {
+    throw new Error(`Entry must contain exactly one price, got ${prices.length}`);
+  }
+  // Reasoning stays at one sentence: a single terminal period.
+  const sentences = REASON.match(/\./g) ?? [];
+  if (sentences.length !== 1 || !REASON.endsWith(".")) {
+    throw new Error("Reasoning must be exactly one sentence");
   }
 }
 

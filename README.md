@@ -10,9 +10,9 @@ A make.fun bounty entry: one exact Bitcoin price for the Binance BTC/USDT daily 
 
 ```
 BTC close, 7 Dec 00:00 UTC: $44,860
-Bitcoin swept stops below Friday's liquidation-flush low earlier today and reclaimed the level within hours, and thin Sunday order books should let short covering lift the price back toward the weekend supply shelf into the close.
+Today's stop-sweep below Friday's liquidation-flush low was reclaimed within hours, and thin Sunday books let short covering lift price back toward the weekend supply shelf.
 ```
 
 ## How it works
 
-`main.ts` (Node 22) writes the call to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (default `/output`), checks it against the competition gate (1–280 characters, not only white space), and verifies the file on disk is byte-for-byte the entry. The output directory is never created or removed.
+`main.ts` (Node 22) writes the call to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (default `/output`), checks it against the competition gate (1–280 characters, not only white space) plus two call guards — exactly one dollar price in the text and exactly one reasoning sentence — and verifies the file on disk is byte-for-byte the entry. The output directory is never created or removed.
